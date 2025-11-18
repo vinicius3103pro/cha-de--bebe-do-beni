@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá de Bebê do Benício - Confirmação de Presença</title>
+    <meta name="description" content="Confirme sua presença no chá de bebê do Benício. Uma celebração especial com tema safari!">
+    <style>
+        :root {
+            --verde-pastel: #a8e6cf;
+            --bege: #f5f5dc;
+            --marrom-claro: #d7ccc8;
+            --azul-pastel: #b3e0ff;
+            --marrom-escuro: #8d6e63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bege);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23a8e6cf' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: var(--marrom-escuro);
+            padding: 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(90deg, var(--verde-pastel), var(--azul-pastel), var(--marrom-claro));
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--marrom-escuro);
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 20px;
+        }
+        
+        .event-info {
+            background-color: var(--azul-pastel);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .event-info p {
+            margin: 5px 0;
+        }
+        
+        .safari-decoration {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .animal {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+            margin: 5px;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .form-container {
+            background-color: var(--verde-pastel);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--marrom-escuro);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--marrom-claro);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--azul-pastel);
+            box-shadow: 0 0 0 3px rgba(179, 224, 255, 0.5);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .confirm-btn {
+            background-color: var(--azul-pastel);
+            color: var(--marrom-escuro);
+        }
+        
+        .confirm-btn:hover {
+            background-color: #99c9e6;
+            transform: translateY(-3px);
+        }
+        
+        .cancel-btn {
+            background-color: var(--marrom-claro);
+            color: var(--marrom-escuro);
+        }
+        
+        .cancel-btn:hover {
+            background-color: #c5b5b0;
+            transform: translateY(-3px);
+        }
+        
+        .admin-container {
+            background-color: var(--marrom-claro);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: none;
+            margin-top: 20px;
+        }
+        
+        h2 {
+            color: var(--marrom-escuro);
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px dashed var(--marrom-claro);
+            padding-bottom: 10px;
+        }
+        
+        #confirmations-list {
+            list-style-type: none;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .confirmation-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .confirmation-info {
+            flex: 1;
+        }
+        
+        .confirmation-name {
+            font-weight: bold;
+            color: var(--marrom-escuro);
+            margin-bottom: 5px;
+        }
+        
+        .confirmation-family {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .confirmation-status {
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background-color: var(--verde-pastel);
+            color: var(--marrom-escuro);
+        }
+        
+        .status-confirmed {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .status-declined {
+            background-color: #ffcdd2;
+            color: #c62828;
+        }
+        
+        .delete-btn {
+            background-color: #ffcdd2;
+            color: #c62828;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+        
+        .delete-btn:hover {
+            background-color: #ef9a9a;
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--marrom-escuro);
+            font-size: 0.9rem;
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .admin-link a {
+            color: var(--marrom-escuro);
+            text-decoration: none;
+            font-weight: bold;
+            background-color: var(--marrom-claro);
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .admin-link a:hover {
+            background-color: #c5b5b0;
+            text-decoration: none;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 5px;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--marrom-escuro);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .animal {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chá de Bebê do Benício</h1>
+            <p class="subtitle">Confirme sua presença nesta celebração especial!</p>
+            
+            <div class="safari-decoration">
+                <div class="animal">🦒</div>
+                <div class="animal">🐘</div>
+                <div class="animal">🦁</div>
+                <div class="animal">🐵</div>
+                <div class="animal">🦓</div>
+            </div>
+            
+            <div class="event-info">
+                <p><strong>Data:</strong> 14/12/2025</p>
+                <p><strong>Local:</strong> Avenida Sara Veloso 1200 </p>
+                <p><strong>Horário:</strong> 10:00 às 13:00</p>
+                <p><strong>Tema:</strong> Safari Aventura</p>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <h2>Confirmar Presença</h2>
+            <div class="form-group">
+                <label for="name">Seu nome:</label>
+                <input type="text" id="name" placeholder="Digite seu nome completo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="family">Nome do familiar (filho, etc.) que virá com você (opcional):</label>
+                <input type="text" id="family" placeholder="Nome do familiar">
+            </div>
+            
+            <div class="form-group">
+                <label for="attendance">Você vai comparecer?</label>
+                <select id="attendance" required>
+                    <option value="Sim">Sim, com certeza!</option>
+                    <option value="Não">Infelizmente não poderei</option>
+                    <option value="Talvez">Talvez</option>
+                </select>
+            </div>
+            
+            <div class="buttons">
+                <button class="confirm-btn" onclick="submitConfirmation()">Enviar Confirmação</button>
+                <button class="cancel-btn" onclick="clearForm()">Limpar</button>
+            </div>
+            
+            <div class="message success" id="success-message"></div>
+            <div class="message error" id="error-message"></div>
+        </div>
+        
+        <div class="admin-container" id="admin-section">
+            <h2>Lista de Confirmações</h2>
+            
+            <div class="stats" id="stats-container">
+                <!-- As estatísticas serão inseridas aqui via JavaScript -->
+            </div>
+            
+            <ul id="confirmations-list">
+                <!-- As confirmações serão inseridas aqui via JavaScript -->
+            </ul>
+            
+            <div class="buttons">
+                <button class="confirm-btn" onclick="loadConfirmations()">Atualizar Lista</button>
+                <button class="cancel-btn" onclick="exportToCSV()">Exportar para CSV</button>
+                <button class="cancel-btn" onclick="hideAdminSection()">Fechar</button>
+            </div>
+        </div>
+        
+        <div class="admin-link">
+            <a href="javascript:void(0)" onclick="showAdminSection()">Área Administrativa</a>
+        </div>
+        
+        <footer>
+            <p>Obrigado por confirmar sua presença! Estamos ansiosos para celebrar com vocês!</p>
+            <p>Com carinho, Família do Benício ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Senha para acessar a área administrativa
+        const ADMIN_PASSWORD = 'benicio2024';
+        
+        // Função para mostrar a área administrativa (com senha)
+        function showAdminSection() {
+            const password = prompt('Digite a senha de administrador:');
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('admin-section').style.display = 'block';
+                loadConfirmations();
+            } else if (password !== null) {
+                alert('Senha incorreta!');
+            }
+        }
+        
+        // Função para esconder a área administrativa
+        function hideAdminSection() {
+            document.getElementById('admin-section').style.display = 'none';
+        }
+        
+        // Função para carregar confirmações do localStorage
+        function loadConfirmations() {
+            const confirmationsList = document.getElementById('confirmations-list');
+            const statsContainer = document.getElementById('stats-container');
+            const confirmations = JSON.parse(localStorage.getItem('babyShowerConfirmations')) || [];
+            
+            // Calcular estatísticas
+            const totalConfirmations = confirmations.length;
+            const confirmed = confirmations.filter(c => c.attendance === 'Sim').length;
+            const declined = confirmations.filter(c => c.attendance === 'Não').length;
+            const maybe = confirmations.filter(c => c.attendance === 'Talvez').length;
+            
+            // Atualizar estatísticas
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-number">${totalConfirmations}</div>
+                    <div>Total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${confirmed}</div>
+                    <div>Confirmados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${maybe}</div>
+                    <div>Talvez</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${declined}</div>
+                    <div>Não vão</div>
+                </div>
+            `;
+            
+            if (confirmations.length === 0) {
+                confirmationsList.innerHTML = '<li class="empty-message">Nenhuma confirmação ainda.</li>';
+                return;
+            }
+            
+            confirmationsList.innerHTML = '';
+            
+            // Ordenar por data (mais recente primeiro)
+            confirmations.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            confirmations.forEach((confirmation, index) => {
+                const listItem = document.createElement('li');
+                listItem.className = 'confirmation-item';
+                
+                const statusClass = confirmation.attendance === 'Sim' ? 'status-confirmed' : 
+                                  confirmation.attendance === 'Não' ? 'status-declined' : '';
+                
+                listItem.innerHTML = `
+                    <div class="confirmation-info">
+                        <div class="confirmation-name">${confirmation.name}</div>
+                        ${confirmation.family ? `<div class="confirmation-family">Com: ${confirmation.family}</div>` : ''}
+                        <div class="confirmation-status ${statusClass}">${confirmation.attendance}</div>
+                    </div>
+                    <div>
+                        <small>${new Date(confirmation.timestamp).toLocaleDateString('pt-BR')}</small>
+                        <button class="delete-btn" onclick="deleteConfirmation(${index})">✕</button>
+                    </div>
+                `;
+                
+                confirmationsList.appendChild(listItem);
+            });
+        }
+        
+        // Função para enviar confirmação
+        function submitConfirmation() {
+            const nameInput = document.getElementById('name');
+            const familyInput = document.getElementById('family');
+            const attendanceSelect = document.getElementById('attendance');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            const name = nameInput.value.trim();
+            const family = familyInput.value.trim();
+            const attendance = attendanceSelect.value;
+            
+            if (name === '') {
+                showMessage(errorMessage, 'Por favor, insira seu nome para confirmar a presença.');
+                nameInput.focus();
+                return;
+            }
+            
+            // Obter confirmações existentes
+            let confirmations = JSON.parse(localStorage.getItem('babyShowerConfirmations')) || [];
+            
+            // Verificar se já existe uma confirmação com este nome
+            const existingConfirmation = confirmations.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (existingConfirmation) {
+                if (confirm('Já existe uma confirmação com este nome. Deseja atualizá-la?')) {
+                    // Atualizar confirmação existente
+                    existingConfirmation.family = family;
+                    existingConfirmation.attendance = attendance;
+                    existingConfirmation.timestamp = new Date().toISOString();
+                } else {
+                    return;
+                }
+            } else {
+                // Adicionar nova confirmação
+                confirmations.push({
+                    name: name,
+                    family: family,
+                    attendance: attendance,
+                    timestamp: new Date().toISOString()
+                });
+            }
+            
+            // Salvar no localStorage
+            localStorage.setItem('babyShowerConfirmations', JSON.stringify(confirmations));
+            
+            // Mostrar mensagem de sucesso
+            showMessage(successMessage, `Obrigado, ${name}! Sua confirmação foi enviada.`);
+            
+            // Limpar o formulário
+            clearForm();
+            
+            // Se a seção administrativa estiver visível, atualizar a lista
+            if (document.getElementById('admin-section').style.display === 'block') {
+                loadConfirmations();
+            }
+        }
+        
+        // Função para excluir uma confirmação
+        function deleteConfirmation(index) {
+            if (!confirm('Tem certeza que deseja excluir esta confirmação?')) {
+                return;
+            }
+            
+            let confirmations = JSON.parse(localStorage.getItem('babyShowerConfirmations')) || [];
+            
+            if (index >= 0 && index < confirmations.length) {
+                const removed = confirmations.splice(index, 1)[0];
+                localStorage.setItem('babyShowerConfirmations', JSON.stringify(confirmations));
+                loadConfirmations();
+                
+                // Mostrar mensagem
+                const successMessage = document.getElementById('success-message');
+                showMessage(successMessage, `Confirmação de ${removed.name} foi removida.`);
+            }
+        }
+        
+        // Função para exportar para CSV
+        function exportToCSV() {
+            const confirmations = JSON.parse(localStorage.getItem('babyShowerConfirmations')) || [];
+            
+            if (confirmations.length === 0) {
+                alert('Não há confirmações para exportar.');
+                return;
+            }
+            
+            let csv = 'Nome,Familiares,Confirmação,Data\n';
+            
+            confirmations.forEach(confirmation => {
+                csv += `"${confirmation.name}","${confirmation.family || ''}","${confirmation.attendance}","${new Date(confirmation.timestamp).toLocaleDateString('pt-BR')}"\n`;
+            });
+            
+            // Criar um link para download
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'confirmacao_cha_bebe_benicio.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Função auxiliar para mostrar mensagens
+        function showMessage(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+            
+            // Esconder a mensagem após 5 segundos
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Função para limpar o formulário
+        function clearForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('family').value = '';
+            document.getElementById('attendance').value = 'Sim';
+            document.getElementById('name').focus();
+        }
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar se há um parâmetro de admin na URL
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === 'true') {
+                showAdminSection();
+            }
+            
+            // Focar no campo de nome
+            document.getElementById('name').focus();
+        });
+    </script>
+</body>
+</html>
